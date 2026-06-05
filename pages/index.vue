@@ -2,8 +2,7 @@
   .container
     el-card.box-card
       div(slot="header" class="clearfix")
-        span 极简电商首页 (SSR 测试)
-
+        span 电商首页
       //- 这里的数据在查看网页源代码时是直接输出在 HTML 里的
       el-row(:gutter="20")
         el-col(:span="8" v-for="product in products" :key="product.id")
@@ -12,6 +11,7 @@
             h3.title {{ product.title }}
             p.price $ {{ product.price }}
             el-button(type="primary" size="small" plain) 加入购物车
+      nuxt-link(to="/lifecycle") 生命周期页
   </template>
 
   <script>
